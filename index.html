@@ -1,0 +1,484 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#C9A84C;--dark:#1a1208;--cream:#f5f0e8;--ocean:#1a4a6b;--stone:#7a6a50;
+    --light-gold:#f0e6c8;--white:#fff;--text:#2a2015;
+  }
+  body{font-family:'Lato',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+  /* NAV */
+  nav{background:rgba(26,18,8,0.97);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--gold)}
+  .nav-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.4rem;font-weight:700;letter-spacing:2px}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{color:#ccc;text-decoration:none;font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--gold)}
+
+  /* HERO */
+  .hero{height:100vh;min-height:600px;background:linear-gradient(160deg,#0d2e4a 0%,#1a4a6b 45%,#2d6a8a 70%,#4a8a6a 100%);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80') center/cover no-repeat;opacity:0.18}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,46,74,0.7) 0%,rgba(26,74,107,0.5) 50%,rgba(13,46,74,0.85) 100%)}
+  .hero-waves{position:absolute;bottom:0;left:0;right:0;height:80px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80'%3E%3Cpath d='M0 40 Q150 0 300 40 Q450 80 600 40 Q750 0 900 40 Q1050 80 1200 40 L1200 80 L0 80Z' fill='%23f5f0e8'/%3E%3C/svg%3E") bottom/cover no-repeat}
+  .hero-content{position:relative;z-index:2;padding:2rem}
+  .hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:1.5rem}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:900;color:#fff;line-height:1.05;margin-bottom:1rem;text-shadow:0 4px 30px rgba(0,0,0,0.5)}
+  .hero-title span{color:var(--gold)}
+  .hero-sub{color:rgba(255,255,255,0.8);font-size:1.1rem;font-weight:300;letter-spacing:1px;max-width:500px;margin:0 auto 2.5rem}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--gold);color:var(--dark);padding:14px 32px;border:none;border-radius:2px;font-family:'Lato',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
+  .btn-primary:hover{background:#e8c160;transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:#fff;padding:14px 32px;border:1px solid rgba(255,255,255,0.5);border-radius:2px;font-family:'Lato',sans-serif;font-weight:400;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.2s}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.1)}
+
+  /* STATS BAR */
+  .stats-bar{background:var(--dark);display:flex;justify-content:center;gap:0;flex-wrap:wrap}
+  .stat-item{padding:1.5rem 3rem;text-align:center;border-right:1px solid rgba(201,168,76,0.2);flex:1;min-width:150px}
+  .stat-item:last-child{border-right:none}
+  .stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);font-weight:700}
+  .stat-label{font-size:0.72rem;color:#999;letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+
+  /* SECTIONS */
+  section{padding:5rem 2rem}
+  .section-header{text-align:center;margin-bottom:3.5rem}
+  .section-tag{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--text);line-height:1.2}
+  .section-title span{color:var(--ocean)}
+  .section-divider{width:60px;height:2px;background:var(--gold);margin:1rem auto 0}
+
+  /* ANCIENT SITES GRID */
+  .ancient-section{background:var(--white)}
+  .sites-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+  .site-card{background:var(--cream);border-radius:4px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;border:1px solid rgba(201,168,76,0.2)}
+  .site-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.12)}
+  .site-img{height:220px;overflow:hidden;position:relative}
+  .site-img-bg{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.5s}
+  .site-card:hover .site-img-bg{transform:scale(1.06)}
+  .site-era{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--dark);font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;font-weight:700}
+  .site-body{padding:1.5rem}
+  .site-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)}
+  .site-desc{font-size:0.88rem;color:var(--stone);line-height:1.7;margin-bottom:1rem}
+  .site-meta{display:flex;align-items:center;gap:0.75rem;font-size:0.75rem;color:var(--stone)}
+  .site-meta i{color:var(--gold);font-size:14px}
+
+  /* BEACHES */
+  .beaches-section{background:linear-gradient(135deg,#0d2e4a 0%,#1a4a6b 100%);position:relative;overflow:hidden}
+  .beaches-section::before{content:'';position:absolute;top:0;left:0;right:0;height:100%;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(201,168,76,0.08)'/%3E%3C/svg%3E")}
+  .beaches-section .section-title{color:#fff}
+  .beaches-section .section-title span{color:var(--gold)}
+  .beaches-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+  .beach-card{background:rgba(255,255,255,0.06);border:1px solid rgba(201,168,76,0.25);border-radius:4px;overflow:hidden;transition:all 0.3s}
+  .beach-card:hover{background:rgba(255,255,255,0.1);border-color:var(--gold);transform:translateY(-4px)}
+  .beach-img{height:180px;background-size:cover;background-position:center}
+  .beach-body{padding:1.25rem}
+  .beach-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;margin-bottom:0.4rem}
+  .beach-desc{font-size:0.82rem;color:rgba(255,255,255,0.65);line-height:1.6}
+  .beach-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:0.75rem}
+  .beach-tag{font-size:0.65rem;letter-spacing:1px;padding:3px 8px;border:1px solid rgba(201,168,76,0.4);color:var(--gold);border-radius:10px;text-transform:uppercase}
+
+  /* FOOD */
+  .food-section{background:var(--cream)}
+  .food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+  .food-card{background:var(--white);border-radius:4px;padding:1.5rem;text-align:center;border:1px solid rgba(201,168,76,0.15);transition:all 0.3s}
+  .food-card:hover{border-color:var(--gold);box-shadow:0 8px 30px rgba(201,168,76,0.15);transform:translateY(-3px)}
+  .food-icon{font-size:2.5rem;margin-bottom:1rem}
+  .food-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:0.5rem}
+  .food-desc{font-size:0.82rem;color:var(--stone);line-height:1.6}
+
+  /* GALLERY */
+  .gallery-section{background:var(--white)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,200px);gap:12px;max-width:1100px;margin:0 auto}
+  .gal-item{background-size:cover;background-position:center;border-radius:2px;overflow:hidden;position:relative;cursor:pointer;transition:transform 0.3s}
+  .gal-item:hover{transform:scale(1.02)}
+  .gal-item:first-child{grid-column:span 2;grid-row:span 2}
+  .gal-overlay{position:absolute;inset:0;background:rgba(26,18,8,0);transition:background 0.3s;display:flex;align-items:center;justify-content:center}
+  .gal-item:hover .gal-overlay{background:rgba(26,18,8,0.35)}
+  .gal-label{color:#fff;font-family:'Playfair Display',serif;font-size:0.95rem;opacity:0;transition:opacity 0.3s;text-align:center;padding:0 1rem}
+  .gal-item:hover .gal-label{opacity:1}
+
+  /* TIPS */
+  .tips-section{background:var(--dark);padding:4rem 2rem}
+  .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+  .tip-item{padding:1.5rem;border:1px solid rgba(201,168,76,0.2);border-radius:4px;transition:border-color 0.2s}
+  .tip-item:hover{border-color:var(--gold)}
+  .tip-icon{font-size:1.5rem;margin-bottom:1rem;color:var(--gold)}
+  .tip-title{font-family:'Playfair Display',serif;font-size:1rem;color:#fff;margin-bottom:0.5rem}
+  .tip-desc{font-size:0.82rem;color:#999;line-height:1.6}
+
+  /* FOOTER */
+  footer{background:#0d0b05;padding:3rem 2rem;text-align:center;border-top:1px solid rgba(201,168,76,0.2)}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);margin-bottom:0.5rem}
+  .footer-tagline{color:#666;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem}
+  .footer-links{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+  .footer-links a{color:#777;font-size:0.8rem;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s}
+  .footer-links a:hover{color:var(--gold)}
+  .footer-copy{color:#444;font-size:0.75rem}
+
+  /* SMOOTH SCROLL */
+  html{scroll-behavior:smooth}
+
+  /* RESPONSIVE */
+  @media(max-width:600px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,160px)}
+    .gal-item:first-child{grid-column:span 2;grid-row:span 1}
+    .nav-links{display:none}
+    .stat-item{padding:1rem 1.5rem}
+  }
+</style>
+
+<h2 class="sr-only">Durrës Tourism Guide — Explore Albania's Ancient Coastal City</h2>
+
+<nav>
+  <div class="nav-logo">DURRËS</div>
+  <div class="nav-links">
+    <a href="#ancient">Antikiteti</a>
+    <a href="#beaches">Plazhet</a>
+    <a href="#food">Kuzhina</a>
+    <a href="#gallery">Galeria</a>
+    <a href="#tips">Këshilla</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌊 Destinacioni Nr.1 i Shqipërisë</div>
+    <h1 class="hero-title">Zbulo <span>Durrësin</span><br>Ndër Shekuj</h1>
+    <p class="hero-sub">Qyteti antik ku historia takohet me detin Adriatik — 3000 vjet civilizim, bukuri natyrore dhe mikpritje shqiptare</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('ancient').scrollIntoView({behavior:'smooth'})">Eksploro Tani</button>
+      <button class="btn-outline" onclick="document.getElementById('beaches').scrollIntoView({behavior:'smooth'})">Shiko Plazhet</button>
+    </div>
+  </div>
+  <div class="hero-waves"></div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">3000+</div>
+    <div class="stat-label">Vjet Histori</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">67km</div>
+    <div class="stat-label">Bregdet</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">15+</div>
+    <div class="stat-label">Vende Turistike</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">20K</div>
+    <div class="stat-label">Ulëse Amfiteatri</div>
+  </div>
+</div>
+
+<!-- ANCIENT SITES -->
+<section id="ancient" class="ancient-section">
+  <div class="section-header">
+    <div class="section-tag">Trashëgimia Botërore</div>
+    <h2 class="section-title">Vendet <span>Antike</span> të Durrësit</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="sites-grid">
+
+    <div class="site-card">
+      <div class="site-img">
+        <div class="site-img-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Amphitheatre_of_Durres.jpg/1280px-Amphitheatre_of_Durres.jpg')"></div>
+        <div class="site-era">II sh.e.s.</div>
+      </div>
+      <div class="site-body">
+        <h3 class="site-name">Amfiteatri i Durrësit</h3>
+        <p class="site-desc">Amfiteatri më i madh në Ballkan, ndërtuar në shekullin II pas erës sonë. Me kapacitet mbi 20,000 spektatorë, ishte qendra e argëtimit të qytetit romak Dyrrachium. Zbuluar rastësisht në 1966, sot është tërheqja kryesore arkeologjike e qytetit.</p>
+        <div class="site-meta">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <span>Qendra e Qytetit</span>
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          <span>09:00 – 17:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-card">
+      <div class="site-img">
+        <div class="site-img-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Durres_Byzantine_Wall.jpg/1280px-Durres_Byzantine_Wall.jpg');background-color:#5a7a5a"></div>
+        <div class="site-era">V–VI sh.</div>
+      </div>
+      <div class="site-body">
+        <h3 class="site-name">Muret Bizantine</h3>
+        <p class="site-desc">Muret e fortifikimit bizantin rrethojnë qendrën e vjetër historike të Durrësit. Ndërtuar pas pushtimit vandal të shekullit V, kanë mbrojtur qytetin për shekuj me radhë. Sot mund të ecuret gjatë tyre dhe të shihen kullat origjinale.</p>
+        <div class="site-meta">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <span>Qyteti i Vjetër</span>
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          <span>Gjithë ditën</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-card">
+      <div class="site-img">
+        <div class="site-img-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Muzeu_Arkeologjik_i_Durresit.jpg/1280px-Muzeu_Arkeologjik_i_Durresit.jpg');background-color:#8a6a3a"></div>
+        <div class="site-era">Muze</div>
+      </div>
+      <div class="site-body">
+        <h3 class="site-name">Muzeu Arkeologjik</h3>
+        <p class="site-desc">Muzeu Arkeologjik i Durrësit është ndër më të rëndësishmit në Shqipëri. Koleksioni gjigant përfshin artefakte ilire, greke dhe romake — nga skulpturat mermeri deri te mozaikët e rrallë dhe monedhat antike.</p>
+        <div class="site-meta">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <span>Bulevardet Kryesore</span>
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          <span>08:30 – 16:30</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-card">
+      <div class="site-img">
+        <div class="site-img-bg" style="background:linear-gradient(135deg,#4a6a8a,#6a4a2a);display:flex;align-items:center;justify-content:center">
+          <span style="font-size:5rem">🏛️</span>
+        </div>
+        <div class="site-era">I sh.e.s.</div>
+      </div>
+      <div class="site-body">
+        <h3 class="site-name">Forumi Romak</h3>
+        <p class="site-desc">Mbetjet e forumit romak tregojnë madhështinë e Dyrrachium-it, i cili ishte pikënisje e Via Egnatia — rruga e madhe romake që lidhte Romën me Kostandinopolin. Gërmime të vazhdueshme zbulojnë shtresa të reja historike.</p>
+        <div class="site-meta">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <span>Zona Arkeologjike</span>
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          <span>09:00 – 16:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-card">
+      <div class="site-img">
+        <div class="site-img-bg" style="background:linear-gradient(135deg,#3a2a1a,#6a5a3a);display:flex;align-items:center;justify-content:center">
+          <span style="font-size:5rem">🏰</span>
+        </div>
+        <div class="site-era">1912</div>
+      </div>
+      <div class="site-body">
+        <h3 class="site-name">Kulla Veneciane</h3>
+        <p class="site-desc">Kulla e vendosur pranë portit historik është simbol i ndikimit venecian në Durrës. Nga majat e saj shihet panorama e gjithë gjirit të Durrësit — nga malet Dalmaciane deri te plazhet e gjata adriatike.</p>
+        <div class="site-meta">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <span>Porti i Vjetër</span>
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          <span>10:00 – 18:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-card">
+      <div class="site-img">
+        <div class="site-img-bg" style="background:linear-gradient(135deg,#1a3a5a,#3a5a7a);display:flex;align-items:center;justify-content:center">
+          <span style="font-size:5rem">⛪</span>
+        </div>
+        <div class="site-era">VI sh.</div>
+      </div>
+      <div class="site-body">
+        <h3 class="site-name">Kalaja e Durrësit</h3>
+        <p class="site-desc">Kalaja mesjetare e Durrësit u ndërtua mbi themelet e mbrojtjes bizantine. Sot një ndër muret dhe kullat e saj janë kthyer në muze të hapur, ku vizitorët mund të eksplorojnë historinë 1500-vjeçare të fortifikimit.</p>
+        <div class="site-meta">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <span>Kodra e Qytetit</span>
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          <span>09:00 – 17:00</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BEACHES -->
+<section id="beaches" class="beaches-section">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--gold)">Adriatiku Shqiptar</div>
+    <h2 class="section-title">Plazhet <span>Magjike</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="beaches-grid">
+
+    <div class="beach-card">
+      <div class="beach-img" style="background:linear-gradient(135deg,#1a5a8a,#2a8a6a);display:flex;align-items:center;justify-content:center;font-size:4rem">🏖️</div>
+      <div class="beach-body">
+        <h3 class="beach-name">Plazhi i Durrësit</h3>
+        <p class="beach-desc">Plazhi kryesor me 10 km rëre të artë, i pajisur me çadra, shezlong dhe restorante buzëdetit. Ideal për familje dhe turistë.</p>
+        <div class="beach-tags">
+          <span class="beach-tag">Rëra e Artë</span>
+          <span class="beach-tag">Familje</span>
+          <span class="beach-tag">Shërbime</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="beach-card">
+      <div class="beach-img" style="background:linear-gradient(135deg,#0d3a5a,#1a6a8a);display:flex;align-items:center;justify-content:center;font-size:4rem">🌊</div>
+      <div class="beach-body">
+        <h3 class="beach-name">Spille</h3>
+        <p class="beach-desc">Plazh i qetë, pak km larg qendrës, i preferuar nga ata që kërkojnë paqe dhe ujë të kristaltë Adriatik larg turmave.</p>
+        <div class="beach-tags">
+          <span class="beach-tag">Qetësi</span>
+          <span class="beach-tag">Ujë i Pastër</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="beach-card">
+      <div class="beach-img" style="background:linear-gradient(135deg,#2a5a3a,#1a8a6a);display:flex;align-items:center;justify-content:center;font-size:4rem">🤿</div>
+      <div class="beach-body">
+        <h3 class="beach-name">Kënetë e Karavastasë</h3>
+        <p class="beach-desc">Parku Kombëtar Divjakë-Karavasta — habitat i flamingove dhe natyrës së paprekur, 40 km nga Durrësi, aventurë ekologjike.</p>
+        <div class="beach-tags">
+          <span class="beach-tag">Natyrë</span>
+          <span class="beach-tag">Zogjë</span>
+          <span class="beach-tag">Eko-Turizëm</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="beach-card">
+      <div class="beach-img" style="background:linear-gradient(135deg,#3a1a5a,#5a2a8a);display:flex;align-items:center;justify-content:center;font-size:4rem">🌅</div>
+      <div class="beach-body">
+        <h3 class="beach-name">Golem</h3>
+        <p class="beach-desc">Golem është resort bregdetar modern me hotel luksozë, spë dhe klube nate. Destinacion i ri dhe shumë i popullarizuar.</p>
+        <div class="beach-tags">
+          <span class="beach-tag">Luks</span>
+          <span class="beach-tag">Hotele</span>
+          <span class="beach-tag">Natë</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food" class="food-section">
+  <div class="section-header">
+    <div class="section-tag">Gastronomia Lokale</div>
+    <h2 class="section-title">Shijet e <span>Durrësit</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="food-grid">
+    <div class="food-card">
+      <div class="food-icon">🐟</div>
+      <h3 class="food-name">Peshk Adriatik</h3>
+      <p class="food-desc">I freskët, i pjekur në skarë me vaj ulliri dhe limon. Specialiteti kryesor i restauranteve bregdetare të Durrësit.</p>
+    </div>
+    <div class="food-card">
+      <div class="food-icon">🫒</div>
+      <h3 class="food-name">Byrek Shqiptar</h3>
+      <p class="food-desc">Tava tradicionale me brumë të hollë dhe mbushje me djathë, spinaq ose mish — e disponueshme kudo në qytet.</p>
+    </div>
+    <div class="food-card">
+      <div class="food-icon">🦐</div>
+      <h3 class="food-name">Karkaleca Deti</h3>
+      <p class="food-desc">Karkaleca të freskëta të pjekura me hudhra dhe borzilok — delikatesa tipike e restoranteve buzë portit.</p>
+    </div>
+    <div class="food-card">
+      <div class="food-icon">🍷</div>
+      <h3 class="food-name">Verë Shqiptare</h3>
+      <p class="food-desc">Vera vendase Kallmet dhe Shesh i Zi — vreshtat shqiptare prodhojnë varietete unike të cilësuara ndërkombëtarisht.</p>
+    </div>
+    <div class="food-card">
+      <div class="food-icon">☕</div>
+      <h3 class="food-name">Kafe Turke</h3>
+      <p class="food-desc">Tradita e kafesë turke rron gjallë në çdo rrugicë — e zier ngadalë, e shërbyer me rahat lokum dhe mirëseardhje.</p>
+    </div>
+    <div class="food-card">
+      <div class="food-icon">🍦</div>
+      <h3 class="food-name">Akullore Artizanale</h3>
+      <p class="food-desc">Gelaterie me shije tradicionale shqiptare si fiku, arra dhe mjalti — e përsosur për shëtitjet verore.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery-section">
+  <div class="section-header">
+    <div class="section-tag">Bukuritë Vizuale</div>
+    <h2 class="section-title">Galeria e <span>Durrësit</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gal-item" style="background:linear-gradient(135deg,#1a3a5a 0%,#2a6a4a 100%)">
+      <div class="gal-overlay"><div class="gal-label">Amfiteatri Antik<br><small style="opacity:0.7;font-size:0.75rem">II shekulli</small></div></div>
+    </div>
+    <div class="gal-item" style="background:linear-gradient(135deg,#0d2a4a,#1a5a8a)">
+      <div class="gal-overlay"><div class="gal-label">Deti Adriatik</div></div>
+    </div>
+    <div class="gal-item" style="background:linear-gradient(135deg,#4a3a1a,#8a6a2a)">
+      <div class="gal-overlay"><div class="gal-label">Muret Bizantine</div></div>
+    </div>
+    <div class="gal-item" style="background:linear-gradient(135deg,#2a4a2a,#4a7a3a)">
+      <div class="gal-overlay"><div class="gal-label">Plazhet e Arta</div></div>
+    </div>
+    <div class="gal-item" style="background:linear-gradient(135deg,#3a1a4a,#6a2a6a)">
+      <div class="gal-overlay"><div class="gal-label">Peisazhi i Durrësit</div></div>
+    </div>
+    <div class="gal-item" style="background:linear-gradient(135deg,#1a2a1a,#3a5a4a)">
+      <div class="gal-overlay"><div class="gal-label">Mozaikët Antikë</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" class="tips-section">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--gold)">Informacion Praktik</div>
+    <h2 class="section-title" style="color:#fff">Këshilla për <span style="color:var(--gold)">Vizitorët</span></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-item">
+      <div class="tip-icon"><i class="ti ti-calendar" aria-hidden="true"></i></div>
+      <h3 class="tip-title">Koha Më e Mirë</h3>
+      <p class="tip-desc">Maji–Shtatori është sezona ideale. Gushti është kulmi i sezonit, ndërsa Qershori dhe Shtatori ofrojnë mot të shkëlqyer me më pak turmë.</p>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon"><i class="ti ti-bus" aria-hidden="true"></i></div>
+      <h3 class="tip-title">Si të Arrish</h3>
+      <p class="tip-desc">35 km nga aeroporti "Nënë Tereza" i Tiranës. Autobusët ndërqytetës nisin çdo gjysmë ore. Taksi ose rent-a-car janë alternativa të tjera.</p>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon"><i class="ti ti-currency-euro" aria-hidden="true"></i></div>
+      <h3 class="tip-title">Buxheti</h3>
+      <p class="tip-desc">Durrësi është destinacion i përballueshëm. Vakti mesatar në restorant kushton 8–15 EUR. Hyrja në muze dhe amfiteatër rreth 2–5 EUR.</p>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon"><i class="ti ti-language" aria-hidden="true"></i></div>
+      <h3 class="tip-title">Gjuha</h3>
+      <p class="tip-desc">Shqipja është gjuha zyrtare. Italishtja kuptohet gjerësisht. Anglishtja flitet në hotelet dhe restorantet kryesore turistike.</p>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+      <h3 class="tip-title">Siguria</h3>
+      <p class="tip-desc">Durrësi është qytet i sigurtë për turistë. Merrni masa standarde kujdesi si kudo tjetër dhe mbani dokumentet personale me kujdes.</p>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon"><i class="ti ti-wifi" aria-hidden="true"></i></div>
+      <h3 class="tip-title">Lidhja</h3>
+      <p class="tip-desc">WiFi i disponueshëm gjerësisht në hotele dhe kafene. Kartë SIM lokale mund të blihet lehtë me çmim shumë të arsyeshëm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DURRËS</div>
+  <div class="footer-tagline">Porta e Adriatikut — 3000 Vjet Histori</div>
+  <div class="footer-links">
+    <a href="#ancient">Antikiteti</a>
+    <a href="#beaches">Plazhet</a>
+    <a href="#food">Kuzhina</a>
+    <a href="#gallery">Galeria</a>
+    <a href="#tips">Këshilla</a>
+  </div>
+  <div class="footer-copy">© 2025 Durrës Tourism Guide — Bërë me ❤️ për Shqipërinë</div>
+</footer>
